@@ -1,0 +1,28 @@
+# Wasmer Edge package manifest for the Ayondev Portfolio (Laravel 13) app.
+# Docs: https://docs.wasmer.io/edge/guides/laravel
+#
+# Local preview: wasmer run .
+# Deploy:        wasmer deploy
+
+[dependencies]
+"php/php" = "=8.3.4"
+
+[fs]
+"/app/" = "."
+"/config" = "wasmer"
+
+[[command]]
+name = "run"
+module = "php/php:php"
+runner = "wasi"
+
+[command.annotations.wasi]
+# Serve public/ with PHP's built-in server. The router script emulates
+# mod_rewrite (same behaviour as `php artisan serve`), so clean URLs such as
+# /projects/{slug} resolve correctly.
+main-args = [
+    "-t", "/app/public",
+    "-S", "localhost:8080",
+    "/app/vendor/laravel/framework/src/Illuminate/Foundation/resources/server.php",
+]
+env = ["PHPRC=/config/"]

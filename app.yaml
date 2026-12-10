@@ -1,0 +1,65 @@
+# Wasmer Edge app configuration.
+# Docs: https://docs.wasmer.io/edge/configuration
+kind: wasmer.io/App.v0
+
+# CHANGE ME: your Wasmer namespace (username or organisation).
+owner: ayondev
+name: ayondev-portofolio
+# Build and deploy the package sitting next to this file.
+package: .
+description: Ayondev Portfolio — Laravel 13 + Inertia/React
+
+# Non-secret runtime configuration.
+# Secrets (APP_KEY, ADMIN_EMAIL, ADMIN_PASSWORD, MAIL_*) are created with
+# `wasmer app secrets create KEY VALUE` and are injected at runtime.
+env:
+  APP_NAME: Ayondev Portofolio
+  APP_ENV: production
+  APP_DEBUG: "false"
+  APP_TIMEZONE: Asia/Jakarta
+  APP_LOCALE: id
+  APP_FALLBACK_LOCALE: en
+  DB_CONNECTION: pgsql
+  DB_SSLMODE: require
+  SESSION_DRIVER: file
+  SESSION_ENCRYPT: "true"
+  SESSION_SECURE_COOKIE: "true"
+  CACHE_STORE: file
+  QUEUE_CONNECTION: sync
+  LOG_CHANNEL: stderr
+  LOG_LEVEL: warning
+
+capabilities:
+  # Managed PostgreSQL. Wasmer injects DB_HOST, DB_PORT, DB_NAME, DB_USERNAME
+  # and DB_PASSWORD at runtime (config/database.php reads DB_NAME as fallback).
+  database:
+    engine: postgres
+  # Pre-warm the app so cold starts stay short.
+  instaboot:
+    requests:
+      - path: /
+
+# Persist uploaded media, logs and framework caches across deploys/restarts.
+volumes:
+  - name: storage
+    mount: /app/storage
+
+# Managed databases are only available in fr-roub1 today.
+locality:
+  regions:
+    - fr-roub1
+
+# PHP's built-in server handles a single request per instance.
+scaling:
+  mode: single_concurrency
+
+health_checks:
+  - http:
+      method: get
+      path: /up
+      interval: 30s
+      timeout: 10s
+      unhealthy_threshold: 2
+      healthy_threshold: 1
+      expected_status_codes:
+        - 200

@@ -41,7 +41,10 @@ Dev: `pestphp/pest` ^5, `laravel/pint` ^1.27, `laravel/boost` ^2.10, `laravel/pa
 
 ### 1.4 Runtime Produksi
 
-- **Docker multi-stage** (`Dockerfile`):
+Dua jalur deployment tersedia:
+
+- **Wasmer Edge (target utama)** — aplikasi dijalankan sebagai **WebAssembly** dengan paket resmi `php/php` (PHP 8.3) lewat `wasmer.toml` + `app.yaml`. Request dilayani oleh server bawaan PHP (`php -S`) dengan router `Illuminate/Foundation/resources/server.php`. Database PostgreSQL dikelola Wasmer (env `DB_*` otomatis).
+- **Docker multi-stage** (`Dockerfile`, alternatif/legacy):
   1. `node:22-alpine` — build aset front-end (`npm run build`).
   2. `composer:2` — install dependency produksi (`--no-dev`).
   3. `dunglas/frankenphp:1-php8.5-alpine` — runtime, ekstensi `pdo_pgsql`, `pgsql`, `mbstring`, `openssl`, `gd`, `intl`, `zip`, `opcache`. Entrypoint menjalankan `php artisan migrate --force`, `php artisan optimize`, lalu FrankenPHP.
@@ -84,8 +87,12 @@ f:\yondev-portofolio/
 ├── routes/{web.php,api.php,console.php}
 ├── storage/
 ├── tests/                 # Feature/, Unit/, e2e/
-├── Dockerfile
-├── render.yaml
+├── wasmer/
+│   └── php.ini            # php.ini khusus runtime Wasmer (PHPRC)
+├── app.yaml               # Konfigurasi Wasmer Edge
+├── wasmer.toml            # Manifest paket Wasmer
+├── Dockerfile             # Alternatif container (FrankenPHP)
+├── render.yaml            # Alternatif deploy Render
 ├── composer.json
 └── package.json
 ```
@@ -152,13 +159,42 @@ Dashboard; Profil & Karier (experience/education CRUD); Projects CRUD; Certifica
 
 ---
 
-## 9. Deployment (Render + Docker)
+## 9. Deployment (Wasmer Edge)
 
-- Konfigurasi: `render.yaml` — `type: web`, `runtime: docker`, `region: singapore`, `plan: free`, `healthCheckPath: /up`, `autoDeployTrigger: commit`.
-- Variabel penting: `APP_ENV=production`, `APP_DEBUG=false`, `APP_LOCALE=id`, `APP_TIMEZONE=Asia/Jakarta`, `GOMEMLIMIT=384MiB`, `TRUSTED_PROXIES`, `ADMIN_EMAIL`/`ADMIN_PASSWORD`, dan kredensial `MAIL_*` (SMTP), `DB_URL`.
-- Nilai sensitif memakai `sync: false`; `APP_KEY` memakai `generateValue: true`.
-- Pipa build: `Dockerfile` (multi-stage) → image FrankenPHP → `migrate --force` + `optimize` saat start.
-- Dokumentasi terkait: `docs/architecture/deployment-architecture.md`, `docs/deployment/installation.md`, `docs/deployment/opensource-zero-cost-deployment.md`.
+Target utama: **Wasmer Edge** (`https://wasmer.io/`). Aplikasi PHP dijalankan sebagai WebAssembly tanpa mengubah kode aplikasi.
+
+### 9.1 Berkas Konfigurasi
+
+- **`wasmer.toml`** — manifest paket: dependensi `php/php` (`=8.3.4`), pemetaan `[fs]` (`/app` → root proyek, `/config` → `wasmer/`), dan `[[command]]` `run` yang menjalankan `php -S` dengan router Laravel.
+- **`app.yaml`** — konfigurasi Edge:
+  - `capabilities.database.engine: postgres` → PostgreSQL terkelola otomatis (Wasmer menyuntikkan `DB_HOST`, `DB_PORT`, `DB_NAME`, `DB_USERNAME`, `DB_PASSWORD`).
+  - `volumes` → volume persisten di `/app/storage` agar unggahan media, log, dan cache bertahan.
+  - `capabilities.instaboot` → pemanasan awal untuk mempercepat cold start.
+  - `scaling.mode: single_concurrency` → karena server bawaan PHP melayani satu permintaan per instans.
+  - `health_checks` → GET `/up` (endpoint kesehatan bawaan Laravel).
+  - `locality.regions: [fr-roub1]` → satu-satunya region yang mendukung database terkelola.
+- **`wasmer/php.ini`** — batas `upload_max_filesize`/`post_max_size` (selaras 20 MB Media Library) dan opcache; dimuat via `PHPRC=/config/`.
+
+### 9.2 Alur Deploy
+
+```
+wasmer login
+wasmer app secrets create APP_KEY base64:...   # plus ADMIN_*, MAIL_*
+wasmer deploy                                   # membangun paket + rilis
+wasmer app info                                 # URL & ID aplikasi
+```
+
+### 9.3 Catatan Penting
+
+- **Migrasi tidak otomatis.** Jalankan manual setelah deploy pertama memakai kredensial dari `wasmer app database list --with-password`:
+  `php artisan migrate --force` (cukup set `DB_NAME`, karena `config/database.php` membaca `DB_DATABASE` → `DB_NAME`).
+- **Kredensial** disimpan lewat `wasmer app secrets`, tidak di `app.yaml`.
+- **Region** database saat ini hanya `fr-roub1` (Roubaix, Prancis) — app ikut dipin ke region tersebut.
+- Konfigurasi `Dockerfile` + `render.yaml` (FrankenPHP di Render) tetap tersedia sebagai jalur alternatif.
+
+### 9.4 Dokumentasi Terkait
+
+- `docs/architecture/deployment-architecture.md`, `docs/deployment/installation.md`, `docs/deployment/opensource-zero-cost-deployment.md`
 
 ---
 
