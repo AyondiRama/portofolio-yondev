@@ -1,0 +1,29 @@
+<svg xmlns="http://www.w3.org/2000/svg" width="1200" height="675" viewBox="0 0 1200 675" fill="none">
+  <title>Illustrative SRS project thumbnail</title>
+  <rect width="1200" height="675" fill="#E8E4DA"/>
+  <rect x="56" y="48" width="438" height="579" rx="7" fill="#FCFBF7" stroke="#C7C3B8" stroke-width="2"/>
+  <rect x="88" y="82" width="112" height="36" rx="4" fill="#E8EEF9"/>
+  <text x="144" y="106" fill="#1D4ED8" font-family="Arial, sans-serif" font-size="17" font-weight="700" text-anchor="middle">SRS</text>
+  <text x="88" y="169" fill="#111317" font-family="Arial, sans-serif" font-size="24" font-weight="700">Software Requirements</text>
+  <text x="88" y="201" fill="#111317" font-family="Arial, sans-serif" font-size="24" font-weight="700">Specification</text>
+  <rect x="88" y="227" width="354" height="2" fill="#D6D3CB"/>
+  <text x="88" y="274" fill="#4B5563" font-family="Arial, sans-serif" font-size="16" font-weight="700">SYSTEM ANALYSIS</text>
+  <rect x="88" y="298" width="314" height="8" rx="4" fill="#D6D3CB"/>
+  <rect x="88" y="321" width="282" height="8" rx="4" fill="#D6D3CB"/>
+  <rect x="88" y="344" width="330" height="8" rx="4" fill="#D6D3CB"/>
+  <rect x="88" y="395" width="354" height="2" fill="#D6D3CB"/>
+  <rect x="88" y="423" width="166" height="11" rx="5.5" fill="#1D4ED8"/>
+  <rect x="88" y="451" width="310" height="8" rx="4" fill="#D6D3CB"/>
+  <rect x="88" y="474" width="276" height="8" rx="4" fill="#D6D3CB"/>
+  <rect x="88" y="497" width="324" height="8" rx="4" fill="#D6D3CB"/>
+  <rect x="88" y="550" width="184" height="30" rx="4" fill="#F1EFE8" stroke="#D6D3CB"/>
+  <text x="180" y="570" fill="#4B5563" font-family="Arial, sans-serif" font-size="12" font-weight="700" text-anchor="middle">ILUSTRASI DOKUMEN</text>
+  <text x="568" y="126" fill="#4B5563" font-family="Arial, sans-serif" font-size="18" font-weight="700" letter-spacing="1">PROJECT DOCUMENT</text>
+  <rect x="568" y="151" width="66" height="5" rx="2.5" fill="#1D4ED8"/>
+  <text x="568" y="235" fill="#111317" font-family="Arial, sans-serif" font-size="58" font-weight="700">System Analysis</text>
+  <text x="568" y="287" fill="#303744" font-family="Arial, sans-serif" font-size="32">Requirements Engineering</text>
+  <text x="568" y="367" fill="#4B5563" font-family="Arial, sans-serif" font-size="20">SRS documentation</text>
+  <text x="568" y="400" fill="#4B5563" font-family="Arial, sans-serif" font-size="20">and software requirements</text>
+  <rect x="568" y="480" width="228" height="46" rx="5" fill="#FCFBF7" stroke="#C7C3B8"/>
+  <text x="682" y="509" fill="#303744" font-family="Arial, sans-serif" font-size="17" font-weight="700" text-anchor="middle">SRS THUMBNAIL</text>
+</svg>

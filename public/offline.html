@@ -1,0 +1,125 @@
+<!DOCTYPE html>
+<html lang="id">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <meta name="color-scheme" content="light dark">
+    <title>Mode Offline | AYONDEV Portofolio</title>
+    <style>
+        * { box-sizing: border-box; margin: 0; padding: 0; }
+        body {
+            font-family: 'Plus Jakarta Sans', system-ui, -apple-system, BlinkMacSystemFont, "Segoe UI", Roboto, sans-serif;
+            background-color: #F7F6F2;
+            color: #111317;
+            min-height: 100vh;
+            display: flex;
+            align-items: center;
+            justify-content: center;
+            padding: 1.5rem;
+            text-align: center;
+        }
+        .container {
+            max-width: 460px;
+            background: #FFFFFF;
+            border: 1px solid #D6D3CB;
+            border-radius: 16px;
+            padding: 2.5rem 2rem;
+            box-shadow: 0 12px 32px -12px rgba(17, 19, 23, 0.12);
+        }
+        .icon {
+            width: 56px;
+            height: 56px;
+            margin: 0 auto 1.25rem;
+            background: #EFF6FF;
+            border: 1px solid #BFDBFE;
+            border-radius: 14px;
+            display: flex;
+            align-items: center;
+            justify-content: center;
+            color: #1D4ED8;
+        }
+        .badge {
+            display: inline-block;
+            background: #FFFBEB;
+            border: 1px solid #FDE68A;
+            color: #92400E;
+            font-size: 0.75rem;
+            font-family: monospace;
+            font-weight: 600;
+            padding: 0.3rem 0.75rem;
+            border-radius: 8px;
+            margin-bottom: 1rem;
+        }
+        h1 {
+            font-size: 1.5rem;
+            font-weight: 700;
+            margin-bottom: 0.75rem;
+            letter-spacing: -0.02em;
+        }
+        p {
+            font-size: 0.925rem;
+            color: #4B5563;
+            line-height: 1.6;
+            margin-bottom: 1.75rem;
+        }
+        .btn {
+            display: inline-flex;
+            align-items: center;
+            justify-content: center;
+            min-height: 44px;
+            background: #1D4ED8;
+            color: #FFFFFF;
+            font-size: 0.875rem;
+            font-weight: 600;
+            padding: 0.75rem 1.5rem;
+            border-radius: 10px;
+            border: 1px solid #1E40AF;
+            cursor: pointer;
+            text-decoration: none;
+        }
+        .btn:hover { background: #1E40AF; }
+        .brand {
+            margin-top: 1.75rem;
+            font-size: 0.75rem;
+            color: #4B5563;
+            font-family: monospace;
+            letter-spacing: 0.05em;
+        }
+        @media (prefers-color-scheme: dark) {
+            body { background-color: #0A0C10; color: #F3F4F6; }
+            .container { background: #12151C; border-color: #272B36; box-shadow: none; }
+            .icon { background: rgba(23, 37, 84, 0.6); border-color: #2563EB; color: #60A5FA; }
+            .badge { background: rgba(69, 26, 3, 0.6); border-color: #D97706; color: #FBBF24; }
+            p, .brand { color: #A1A1AA; }
+            .btn { background: #2563EB; border-color: #3B82F6; }
+            .btn:hover { background: #3B82F6; }
+        }
+    </style>
+</head>
+<body>
+    <main class="container">
+        <div class="icon" aria-hidden="true">
+            <svg width="28" height="28" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round">
+                <line x1="1" y1="1" x2="23" y2="23"></line>
+                <path d="M16.72 11.06A10.94 10.94 0 0 1 19 12.55"></path>
+                <path d="M5 12.55a10.94 10.94 0 0 1 5.17-2.39"></path>
+                <path d="M10.71 5.05A16 16 0 0 1 22.58 9"></path>
+                <path d="M1.42 9a15.91 15.91 0 0 1 4.7-2.88"></path>
+                <path d="M8.53 16.11a6 6 0 0 1 6.95 0"></path>
+                <line x1="12" y1="20" x2="12.01" y2="20"></line>
+            </svg>
+        </div>
+        <span class="badge">OFFLINE MODE ACTIVE</span>
+        <h1>Koneksi Terputus</h1>
+        <p>
+            Halaman ini belum tersimpan di cache perangkat lokal Anda. Periksa koneksi internet Anda lalu muat ulang halaman.
+        </p>
+        <button type="button" class="btn" onclick="window.location.reload()">
+            Coba Muat Ulang
+        </button>
+        <div class="brand">
+            AYONDEV // PROGRESSIVE WEB APP
+        </div>
+    </main>
+</body>
+</html>

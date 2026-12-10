@@ -1,0 +1,5 @@
+*
+!.gitignore
+!resumes/
+resumes/*
+!resumes/CV_Muhammad_Ayondi_Ramadhan_ATS.pdf

@@ -1,0 +1,20 @@
+{
+    admin off
+    frankenphp {
+        num_threads 2
+        max_threads 4
+    }
+}
+
+:{$PORT:8080} {
+    root * /app/public
+    encode zstd br gzip
+
+    @immutable path /build/* /icons/*
+    header @immutable Cache-Control "public, max-age=31536000, immutable"
+
+    @uploads path /uploads/* /images/* /storage/*
+    header @uploads Cache-Control "public, max-age=604800"
+
+    php_server
+}

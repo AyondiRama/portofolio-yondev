@@ -1,0 +1,36 @@
+<svg xmlns="http://www.w3.org/2000/svg" width="1200" height="675" viewBox="0 0 1200 675" fill="none">
+  <title>Illustrative UML class diagram thumbnail</title>
+  <rect width="1200" height="675" fill="#111820"/>
+  <text x="64" y="74" fill="#E5E7EB" font-family="Arial, sans-serif" font-size="24" font-weight="700">UML model preview</text>
+  <text x="64" y="108" fill="#A1A1AA" font-family="Arial, sans-serif" font-size="16">Illustrative thumbnail, not the source diagram</text>
+  <rect x="64" y="137" width="226" height="38" rx="4" fill="#1D4ED8"/>
+  <text x="177" y="162" fill="#FFFFFF" font-family="Arial, sans-serif" font-size="15" font-weight="700" text-anchor="middle">CLASS DIAGRAM</text>
+  <path d="M322 372H436M764 372H878" stroke="#85C9FF" stroke-width="3"/>
+  <path d="M419 362L436 372L419 382M861 362L878 372L861 382" stroke="#85C9FF" stroke-width="3"/>
+  <rect x="64" y="240" width="258" height="264" rx="7" fill="#1B2531" stroke="#667085" stroke-width="2"/>
+  <rect x="64" y="240" width="258" height="56" rx="7" fill="#253546"/>
+  <path d="M64 296H322M64 396H322" stroke="#667085" stroke-width="2"/>
+  <text x="193" y="276" fill="#F9FAFB" font-family="Arial, sans-serif" font-size="23" font-weight="700" text-anchor="middle">User</text>
+  <text x="90" y="332" fill="#D1D5DB" font-family="Arial, sans-serif" font-size="17">id</text>
+  <text x="90" y="363" fill="#D1D5DB" font-family="Arial, sans-serif" font-size="17">name</text>
+  <text x="90" y="433" fill="#D1D5DB" font-family="Arial, sans-serif" font-size="17">request()</text>
+  <text x="90" y="464" fill="#D1D5DB" font-family="Arial, sans-serif" font-size="17">review()</text>
+  <rect x="436" y="210" width="328" height="324" rx="7" fill="#1B2531" stroke="#85C9FF" stroke-width="3"/>
+  <rect x="436" y="210" width="328" height="62" rx="7" fill="#23384A"/>
+  <path d="M436 272H764M436 405H764" stroke="#667085" stroke-width="2"/>
+  <text x="600" y="250" fill="#F9FAFB" font-family="Arial, sans-serif" font-size="24" font-weight="700" text-anchor="middle">System</text>
+  <text x="466" y="312" fill="#D1D5DB" font-family="Arial, sans-serif" font-size="17">requirements</text>
+  <text x="466" y="344" fill="#D1D5DB" font-family="Arial, sans-serif" font-size="17">use cases</text>
+  <text x="466" y="376" fill="#D1D5DB" font-family="Arial, sans-serif" font-size="17">models</text>
+  <text x="466" y="444" fill="#D1D5DB" font-family="Arial, sans-serif" font-size="17">analyze()</text>
+  <text x="466" y="477" fill="#D1D5DB" font-family="Arial, sans-serif" font-size="17">document()</text>
+  <rect x="878" y="240" width="258" height="264" rx="7" fill="#1B2531" stroke="#667085" stroke-width="2"/>
+  <rect x="878" y="240" width="258" height="56" rx="7" fill="#253546"/>
+  <path d="M878 296H1136M878 396H1136" stroke="#667085" stroke-width="2"/>
+  <text x="1007" y="276" fill="#F9FAFB" font-family="Arial, sans-serif" font-size="23" font-weight="700" text-anchor="middle">Record</text>
+  <text x="904" y="332" fill="#D1D5DB" font-family="Arial, sans-serif" font-size="17">id</text>
+  <text x="904" y="363" fill="#D1D5DB" font-family="Arial, sans-serif" font-size="17">details</text>
+  <text x="904" y="433" fill="#D1D5DB" font-family="Arial, sans-serif" font-size="17">save()</text>
+  <text x="904" y="464" fill="#D1D5DB" font-family="Arial, sans-serif" font-size="17">update()</text>
+  <text x="64" y="612" fill="#A1A1AA" font-family="Arial, sans-serif" font-size="16">Requirements Engineering / UML</text>
+</svg>

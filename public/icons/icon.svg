@@ -1,0 +1,25 @@
+<svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 512 512" width="512" height="512">
+  <defs>
+    <linearGradient id="bgGrad" x1="0%" y1="0%" x2="100%" y2="100%">
+      <stop offset="0%" stop-color="#0f172a"/>
+      <stop offset="100%" stop-color="#020617"/>
+    </linearGradient>
+    <linearGradient id="primaryGrad" x1="0%" y1="0%" x2="100%" y2="100%">
+      <stop offset="0%" stop-color="#818cf8"/>
+      <stop offset="50%" stop-color="#6366f1"/>
+      <stop offset="100%" stop-color="#a855f7"/>
+    </linearGradient>
+  </defs>
+  <rect width="512" height="512" rx="128" fill="url(#bgGrad)"/>
+  <rect width="500" height="500" x="6" y="6" rx="124" fill="none" stroke="#6366f1" stroke-opacity="0.3" stroke-width="4"/>
+  <circle cx="256" cy="256" r="190" fill="none" stroke="#4338ca" stroke-opacity="0.25" stroke-width="3"/>
+  
+  <!-- Terminal Chevron ">" -->
+  <path d="M 160 190 L 235 256 L 160 322" fill="none" stroke="url(#primaryGrad)" stroke-width="24" stroke-linecap="round" stroke-linejoin="round"/>
+  
+  <!-- Terminal Cursor "_" -->
+  <line x1="265" y1="322" x2="355" y2="322" stroke="#a855f7" stroke-width="24" stroke-linecap="round"/>
+  
+  <!-- Modern "A" Accent -->
+  <circle cx="310" cy="210" r="16" fill="#818cf8"/>
+</svg>

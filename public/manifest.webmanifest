@@ -1,0 +1,81 @@
+{
+  "name": "Muhammad Ayondi Ramadhan | AYONDEV",
+  "short_name": "AYONDEV",
+  "description": "Portofolio Profesional & Content Management System: Software Architect & Full-Stack Engineer",
+  "start_url": "/",
+  "scope": "/",
+  "display": "standalone",
+  "background_color": "#0C1410",
+  "theme_color": "#8A6A2F",
+  "orientation": "any",
+  "icons": [
+    {
+      "src": "/icons/icon-192x192.png",
+      "sizes": "192x192",
+      "type": "image/png",
+      "purpose": "any"
+    },
+    {
+      "src": "/icons/icon-maskable-192.png",
+      "sizes": "192x192",
+      "type": "image/png",
+      "purpose": "maskable"
+    },
+    {
+      "src": "/icons/icon-512x512.png",
+      "sizes": "512x512",
+      "type": "image/png",
+      "purpose": "any"
+    },
+    {
+      "src": "/icons/icon-maskable-512.png",
+      "sizes": "512x512",
+      "type": "image/png",
+      "purpose": "maskable"
+    },
+    {
+      "src": "/icons/icon.svg",
+      "sizes": "512x512",
+      "type": "image/svg+xml",
+      "purpose": "any"
+    }
+  ],
+  "shortcuts": [
+    {
+      "name": "Beranda",
+      "short_name": "Beranda",
+      "description": "Buka Beranda AYONDEV",
+      "url": "/",
+      "icons": [{ "src": "/icons/icon-192x192.png", "sizes": "192x192" }]
+    },
+    {
+      "name": "Proyek Rekayasa",
+      "short_name": "Proyek",
+      "description": "Lihat Portofolio Proyek Rekayasa",
+      "url": "/projects",
+      "icons": [{ "src": "/icons/icon-192x192.png", "sizes": "192x192" }]
+    },
+    {
+      "name": "Sertifikat Terverifikasi",
+      "short_name": "Sertifikat",
+      "description": "Validasi Kredensial & Sertifikasi",
+      "url": "/certificates",
+      "icons": [{ "src": "/icons/icon-192x192.png", "sizes": "192x192" }]
+    },
+    {
+      "name": "Artikel & Riset",
+      "short_name": "Blog",
+      "description": "Wawasan & Riset Arsitektur Teknis",
+      "url": "/blog",
+      "icons": [{ "src": "/icons/icon-192x192.png", "sizes": "192x192" }]
+    },
+    {
+      "name": "Hubungi Saya",
+      "short_name": "Kontak",
+      "description": "Hubungi Muhammad Ayondi Ramadhan",
+      "url": "/contact",
+      "icons": [{ "src": "/icons/icon-192x192.png", "sizes": "192x192" }]
+    }
+  ],
+  "categories": ["portfolio", "technology", "productivity"]
+}
