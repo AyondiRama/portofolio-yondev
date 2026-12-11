@@ -52,11 +52,13 @@ class SecurityHeaders
 
         // Troika text and OCR run inside blob workers, and those workers rehydrate their
         // modules with importScripts(blob:), so blob: is required in script-src as well.
-        $scriptSources = ["'self'", "'nonce-{$nonce}'", 'https://cdn.jsdelivr.net', 'blob:'];
+        // Google Tag Manager loads its container from googletagmanager.com and its tags
+        // talk back over google-analytics.com, so both hosts must stay allow-listed.
+        $scriptSources = ["'self'", "'nonce-{$nonce}'", 'https://cdn.jsdelivr.net', 'blob:', 'https://www.googletagmanager.com', 'https://www.google-analytics.com'];
         $styleSources = ["'self'", "'nonce-{$nonce}'", 'https://fonts.googleapis.com'];
         $fontSources = ["'self'", 'https://fonts.gstatic.com', 'data:'];
         $imgSources = ["'self'", 'data:', 'blob:', 'https:'];
-        $connectSources = ["'self'", 'https://cdn.jsdelivr.net', 'https://tessdata.projectnaptha.com'];
+        $connectSources = ["'self'", 'https://cdn.jsdelivr.net', 'https://tessdata.projectnaptha.com', 'https://www.googletagmanager.com', 'https://www.google-analytics.com', 'https://analytics.google.com', 'https://stats.g.doubleclick.net'];
 
         if (app()->isLocal()) {
             $viteOrigin = 'http://127.0.0.1:*';
@@ -86,7 +88,7 @@ class SecurityHeaders
             'img-src '.implode(' ', array_unique($imgSources)),
             'connect-src '.implode(' ', array_unique($connectSources)),
             "worker-src 'self' blob:",
-            "child-src 'self'",
+            "child-src 'self' https://www.googletagmanager.com",
             "object-src 'none'",
             "base-uri 'self'",
             "form-action 'self'",

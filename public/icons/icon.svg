@@ -1,25 +1,26 @@
-<svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 512 512" width="512" height="512">
+<svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 512 512" width="512" height="512" role="img" aria-label="AYONDEV">
   <defs>
-    <linearGradient id="bgGrad" x1="0%" y1="0%" x2="100%" y2="100%">
-      <stop offset="0%" stop-color="#0f172a"/>
-      <stop offset="100%" stop-color="#020617"/>
+    <linearGradient id="ayondev-plaque" x1="0%" y1="0%" x2="100%" y2="100%">
+      <stop offset="0%" stop-color="#101c16"/>
+      <stop offset="58%" stop-color="#0c1410"/>
+      <stop offset="100%" stop-color="#0a120e"/>
     </linearGradient>
-    <linearGradient id="primaryGrad" x1="0%" y1="0%" x2="100%" y2="100%">
-      <stop offset="0%" stop-color="#818cf8"/>
-      <stop offset="50%" stop-color="#6366f1"/>
-      <stop offset="100%" stop-color="#a855f7"/>
+    <linearGradient id="ayondev-brass" x1="0%" y1="0%" x2="0%" y2="100%">
+      <stop offset="0%" stop-color="#e0c78d"/>
+      <stop offset="46%" stop-color="#c0a05e"/>
+      <stop offset="100%" stop-color="#8a6a2f"/>
     </linearGradient>
   </defs>
-  <rect width="512" height="512" rx="128" fill="url(#bgGrad)"/>
-  <rect width="500" height="500" x="6" y="6" rx="124" fill="none" stroke="#6366f1" stroke-opacity="0.3" stroke-width="4"/>
-  <circle cx="256" cy="256" r="190" fill="none" stroke="#4338ca" stroke-opacity="0.25" stroke-width="3"/>
-  
-  <!-- Terminal Chevron ">" -->
-  <path d="M 160 190 L 235 256 L 160 322" fill="none" stroke="url(#primaryGrad)" stroke-width="24" stroke-linecap="round" stroke-linejoin="round"/>
-  
-  <!-- Terminal Cursor "_" -->
-  <line x1="265" y1="322" x2="355" y2="322" stroke="#a855f7" stroke-width="24" stroke-linecap="round"/>
-  
-  <!-- Modern "A" Accent -->
-  <circle cx="310" cy="210" r="16" fill="#818cf8"/>
+
+  <rect width="512" height="512" rx="96" fill="url(#ayondev-plaque)"/>
+  <rect x="30" y="30" width="452" height="452" rx="72" fill="none" stroke="#c0a05e" stroke-opacity="0.5" stroke-width="6"/>
+  <rect x="50" y="50" width="412" height="412" rx="56" fill="none" stroke="#c0a05e" stroke-opacity="0.2" stroke-width="4"/>
+
+  <g fill="url(#ayondev-brass)">
+    <polygon points="256,118 282,150 224,392 168,392"/>
+    <polygon points="256,118 230,150 288,392 344,392"/>
+    <rect x="210" y="266" width="92" height="44"/>
+    <rect x="154" y="348" width="84" height="44"/>
+    <rect x="274" y="348" width="84" height="44"/>
+  </g>
 </svg>

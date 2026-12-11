@@ -1,0 +1,45 @@
+load("//anybuild/tools:laravel.bzl", "laravel_build", "laravel_config", "laravel_serve")
+
+# The bundled Laravel recipe installs the whole dependency set (dev included)
+# on its default PHP 8.3, but the locked toolchain (PHPUnit 13) needs PHP
+# >= 8.4.1 and fails to parse there, so pin the build/runtime PHP to 8.4.
+config = laravel_config(
+    schema = 1,
+    php_version = "8.4",
+)
+
+build = laravel_build(config)
+
+# The recipe creates this tree in the builder, but the empty volume mounted at
+# /app/storage hides it at runtime, so Laravel cannot compile views, hold
+# sessions or cache and every request fails. Recreate it on each instance
+# start and before the post-deploy migration job.
+storage_dirs = "mkdir -p storage/framework/{sessions,views,cache,testing} storage/logs bootstrap/cache"
+
+# The post-deploy job runs in a separate container whose database credentials
+# do not match the ones handed to the serving instance, so the schema it builds
+# never appears in the database the app actually reads. Migrate from the start
+# command instead, which runs with the exact environment the app queries with.
+migrate = "php artisan migrate --force"
+
+# The recipe copies the whole build tree into the runtime image, so drop the
+# build-only dependencies before the export. This keeps the image small
+# enough for the remote builder and keeps dev tooling out of production.
+laravel_serve(
+    config,
+    build,
+    name = "yondev-portofolio",
+    build_post = [
+        run("rm -rf node_modules", group = "prune"),
+        run(
+            "composer install --no-dev --optimize-autoloader --ignore-platform-reqs --no-scripts --no-interaction",
+            group = "prune",
+        ),
+        run("rm -f bootstrap/cache/packages.php bootstrap/cache/services.php", group = "prune"),
+        run("php artisan package:discover --ansi", group = "prune"),
+    ],
+    extra_commands = {
+        "start": "bash -c '" + storage_dirs + " && " + migrate + " && exec php -S 0.0.0.0:$PORT -t public'",
+        "after_deploy": "bash -c '" + storage_dirs + " && " + migrate + "'",
+    },
+)

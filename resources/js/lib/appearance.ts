@@ -124,7 +124,7 @@ export const DEFAULT_CONTENT: SiteContent = {
     },
     footer: {
         description:
-            'Proyek perangkat lunak, desain UI/UX, dan verifikasi kredensial publik oleh Muhammad Ayondi Ramadhan.',
+            'Proyek perangkat lunak, desain UI/UX, dan verifikasi kredensial publik oleh Muhammad Ayondi Ramadhan, dikenal juga sebagai Ayondi, AYONDEV, atau Yondev.',
         link_about: 'Tentang',
         link_projects: 'Proyek',
         link_certificates: 'Sertifikat',

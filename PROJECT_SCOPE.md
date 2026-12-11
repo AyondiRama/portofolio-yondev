@@ -144,7 +144,7 @@ Dashboard; Profil & Karier (experience/education CRUD); Projects CRUD; Certifica
 - **Driver default:** `pgsql` (PostgreSQL). `.env.example` menargetkan host lokal PostgreSQL; produksi memakai `DB_CONNECTION=pgsql` + `DB_SSLMODE=require` + `DB_URL` (lihat `render.yaml`).
 - **Default Laravel dev:** `SESSION_DRIVER=database`, `CACHE_STORE=database`, `QUEUE_CONNECTION=database`.
 - **Produksi (Render):** `CACHE_STORE=file`, `SESSION_DRIVER=file`, `SESSION_ENCRYPT=true`, `SESSION_SECURE_COOKIE=true`, `QUEUE_CONNECTION=sync`, `LOG_CHANNEL=stderr`, `LOG_LEVEL=warning`.
-- **Storage:** disk `local` → `storage/app/private` (privat), disk `public` → disajikan lewat symlink `/storage`. Aset portofolio (sertifikat, foto, CV) tersedia publik di `public/uploads/`.
+- **Storage:** disk `local` → `storage/app/private` (privat, diunduh lewat controller). Disk `public` → `storage/app/public`, disajikan aplikasi lewat rute `/storage/{path}` (`'serve' => true`), jadi tidak butuh symlink `public/storage`. Aset portofolio (sertifikat, foto, CV) tersedia publik di `public/uploads/`.
 
 ---
 

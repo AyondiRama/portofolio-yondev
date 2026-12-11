@@ -30,14 +30,16 @@ class SeoService
     public function buildMeta(array $overrides = []): array
     {
         $defaultTitle = 'Muhammad Ayondi Ramadhan | AYONDEV, Full Stack Developer';
-        $defaultDesc = 'Portofolio Muhammad Ayondi Ramadhan (AYONDEV), Full Stack Developer dan UI/UX Enthusiast yang membangun aplikasi web, desain antarmuka, dan solusi infrastruktur IT.';
-        $defaultImage = url('/icons/icon-512x512.png');
+        $defaultDesc = 'Portofolio Muhammad Ayondi Ramadhan (AYONDEV, dikenal juga sebagai Yondev), Full Stack Developer dan UI/UX Enthusiast yang membangun aplikasi web, desain antarmuka, dan solusi infrastruktur IT.';
+        // Chat clients render a wide preview card, so the default share image
+        // is the 1200x630 cover rather than the square PWA icon.
+        $defaultImage = url('/images/og-cover.jpg');
 
         $meta = array_merge([
             'title' => $defaultTitle,
             'description' => $defaultDesc,
             'canonical' => url()->current(),
-            'keywords' => 'Muhammad Ayondi Ramadhan, AYONDEV, Full Stack Developer, UI/UX, Laravel, React, TypeScript, MySQL, PHP, Three.js, Web Development Indonesia',
+            'keywords' => 'Muhammad Ayondi Ramadhan, Ayondi, Ayondev, AYONDEV, Yondev, Ayondi Rama, Full Stack Developer, UI/UX, Laravel, React, TypeScript, MySQL, PHP, Three.js, Web Development Indonesia',
             'author' => 'Muhammad Ayondi Ramadhan',
             'robots' => 'index, follow, max-image-preview:large, max-snippet:-1, max-video-preview:-1',
             'og' => [
@@ -57,6 +59,7 @@ class SeoService
             ],
             'schemas' => [
                 $this->getPersonSchema(),
+                $this->getOrganizationSchema(),
                 $this->getWebsiteSchema(),
             ],
         ], $overrides);
@@ -195,7 +198,17 @@ class SeoService
             '@type' => 'Person',
             '@id' => url('/#person'),
             'name' => 'Muhammad Ayondi Ramadhan',
-            'alternateName' => 'AYONDEV',
+            'givenName' => 'Muhammad Ayondi',
+            'additionalName' => 'Ayondi',
+            'familyName' => 'Ramadhan',
+            'alternateName' => [
+                'AYONDEV',
+                'Ayondi',
+                'Yondev',
+                'Ayondi Rama',
+                'Muhammad Ayondi',
+                'Ayondi Ramadhan',
+            ],
             'jobTitle' => $profile?->headline ?? 'Full Stack Developer & UI/UX Enthusiast',
             'description' => $profile?->bio_short ?? 'Full Stack Developer dan UI/UX Enthusiast yang membangun aplikasi web, desain antarmuka, dan solusi infrastruktur IT.',
             'url' => url('/'),
@@ -224,6 +237,40 @@ class SeoService
     }
 
     /**
+     * Schema.org Organization for the AYONDEV brand, so search engines link the
+     * portfolio brand and its aliases (Yondev, Ayondi) to the same entity.
+     *
+     * @return array<string, mixed>
+     */
+    public function getOrganizationSchema(): array
+    {
+        return [
+            '@context' => 'https://schema.org',
+            '@type' => 'Organization',
+            '@id' => url('/#organization'),
+            'name' => 'AYONDEV',
+            'alternateName' => [
+                'Yondev',
+                'Ayondi',
+                'AYONDEV Engineering Studio',
+                'AYONDEV Portofolio',
+            ],
+            'url' => url('/'),
+            'logo' => [
+                '@type' => 'ImageObject',
+                'url' => url('/icons/icon-512x512.png'),
+            ],
+            'founder' => [
+                '@id' => url('/#person'),
+            ],
+            'sameAs' => [
+                'https://github.com/AyondiRama',
+                'https://www.linkedin.com/in/muhammadayondiramadhan',
+            ],
+        ];
+    }
+
+    /**
      * Schema.org WebSite schema.
      *
      * @return array<string, mixed>
@@ -236,12 +283,49 @@ class SeoService
             '@id' => url('/#website'),
             'url' => url('/'),
             'name' => 'AYONDEV Portofolio',
+            'alternateName' => [
+                'AYONDEV',
+                'Yondev',
+                'Ayondi',
+                'Portofolio Muhammad Ayondi Ramadhan',
+            ],
             'description' => 'Portofolio dan Content Management System Muhammad Ayondi Ramadhan',
             'publisher' => [
                 '@id' => url('/#person'),
             ],
             'inLanguage' => ['id-ID', 'en-US'],
         ];
+    }
+
+    /**
+     * Resolves the image used for link previews. Chat clients and social
+     * crawlers do not render SVG, so a vector or missing cover would leave the
+     * shared link with no thumbnail at all; those fall back to the branded
+     * 1200x630 share card.
+     *
+     * @param  string|null  $path  Raw cover path from the CMS or a public path.
+     */
+    public function shareImageUrl(?string $path): string
+    {
+        $fallback = url('/images/og-cover.jpg');
+
+        if ($path === null || $path === '') {
+            return $fallback;
+        }
+
+        if (Str::startsWith($path, ['http://', 'https://'])) {
+            $absolute = $path;
+        } elseif (Str::startsWith($path, '/')) {
+            $absolute = url($path);
+        } else {
+            // Covers uploaded through the CMS live on the public disk, which is
+            // served from /storage just like the frontend resolver expects.
+            $absolute = url('/storage/'.$path);
+        }
+
+        $extension = strtolower(pathinfo((string) parse_url($absolute, PHP_URL_PATH), PATHINFO_EXTENSION));
+
+        return in_array($extension, ['jpg', 'jpeg', 'png', 'webp', 'gif'], true) ? $absolute : $fallback;
     }
 
     /**

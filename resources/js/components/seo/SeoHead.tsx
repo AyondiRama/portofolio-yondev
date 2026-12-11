@@ -67,8 +67,12 @@ export function SeoHead({
     const defaultTitle = 'Muhammad Ayondi Ramadhan | AYONDEV, Software Architect';
     const defaultDesc =
         settings?.meta_description ||
-        'Portofolio Muhammad Ayondi Ramadhan (AYONDEV), Full Stack Developer dan UI/UX Enthusiast untuk aplikasi web Laravel, React, dan sistem informasi.';
-    const defaultImage = '/icons/icon-512x512.png';
+        'Portofolio Muhammad Ayondi Ramadhan (AYONDEV, dikenal juga sebagai Yondev), Full Stack Developer dan UI/UX Enthusiast untuk aplikasi web Laravel, React, dan sistem informasi.';
+    // Link previews require an absolute URL; chat clients ignore relative paths.
+    const defaultImage =
+        typeof window === 'undefined'
+            ? '/images/og-cover.jpg'
+            : `${window.location.origin}/images/og-cover.jpg`;
 
     const pageTitle = customTitle || seo?.title || defaultTitle;
     const pageDescription = customDesc || seo?.description || defaultDesc;
@@ -76,7 +80,7 @@ export function SeoHead({
     const pageCanonical = customCanonical || seo?.canonical;
     const pageKeywords =
         seo?.keywords ||
-        'Muhammad Ayondi Ramadhan, AYONDEV, Software Architect, Modular Monolith, Laravel 13, React 19, TypeScript, PostgreSQL 17, Web Development';
+        'Muhammad Ayondi Ramadhan, Ayondi, Ayondev, AYONDEV, Yondev, Ayondi Rama, Software Architect, Full Stack Developer, Laravel, React 19, TypeScript, PostgreSQL 17, Web Development';
     const pageRobots = seo?.robots || 'index, follow, max-image-preview:large, max-snippet:-1, max-video-preview:-1';
 
     const mergedSchemas = [...(seo?.schemas || []), ...(customSchemas || [])];
@@ -84,27 +88,28 @@ export function SeoHead({
     return (
         <Head>
             <title>{pageTitle}</title>
-            <meta name="description" content={pageDescription} />
-            <meta name="keywords" content={pageKeywords} />
-            <meta name="author" content={seo?.author || 'Muhammad Ayondi Ramadhan'} />
-            <meta name="robots" content={pageRobots} />
-            <meta name="googlebot" content={pageRobots} />
+            <meta head-key="description" name="description" content={pageDescription} />
+            <meta head-key="keywords" name="keywords" content={pageKeywords} />
+            <meta head-key="author" name="author" content={seo?.author || 'Muhammad Ayondi Ramadhan'} />
+            <meta head-key="robots" name="robots" content={pageRobots} />
+            <meta head-key="googlebot" name="googlebot" content={pageRobots} />
 
-            {pageCanonical && <link rel="canonical" href={pageCanonical} />}
+            {pageCanonical && <link head-key="canonical" rel="canonical" href={pageCanonical} />}
 
-            <meta property="og:site_name" content={seo?.og?.site_name || 'AYONDEV Portofolio'} />
-            <meta property="og:title" content={pageTitle} />
-            <meta property="og:description" content={pageDescription} />
-            <meta property="og:type" content={type || seo?.og?.type || 'website'} />
-            {pageCanonical && <meta property="og:url" content={pageCanonical} />}
-            <meta property="og:image" content={pageImage} />
-            <meta property="og:image:alt" content={pageTitle} />
+            <meta head-key="og:site_name" property="og:site_name" content={seo?.og?.site_name || 'AYONDEV Portofolio'} />
+            <meta head-key="og:title" property="og:title" content={pageTitle} />
+            <meta head-key="og:description" property="og:description" content={pageDescription} />
+            <meta head-key="og:type" property="og:type" content={type || seo?.og?.type || 'website'} />
+            {pageCanonical && <meta head-key="og:url" property="og:url" content={pageCanonical} />}
+            <meta head-key="og:image" property="og:image" content={pageImage} />
+            <meta head-key="og:image:secure_url" property="og:image:secure_url" content={pageImage} />
+            <meta head-key="og:image:alt" property="og:image:alt" content={pageTitle} />
 
-            <meta name="twitter:card" content={seo?.twitter?.card || 'summary_large_image'} />
-            <meta name="twitter:title" content={pageTitle} />
-            <meta name="twitter:description" content={pageDescription} />
-            <meta name="twitter:image" content={pageImage} />
-            <meta name="twitter:creator" content={seo?.twitter?.creator || '@ayondev'} />
+            <meta head-key="twitter:card" name="twitter:card" content={seo?.twitter?.card || 'summary_large_image'} />
+            <meta head-key="twitter:title" name="twitter:title" content={pageTitle} />
+            <meta head-key="twitter:description" name="twitter:description" content={pageDescription} />
+            <meta head-key="twitter:image" name="twitter:image" content={pageImage} />
+            <meta head-key="twitter:creator" name="twitter:creator" content={seo?.twitter?.creator || '@ayondev'} />
 
             {mergedSchemas.map((schema, index) => (
                 <script

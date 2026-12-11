@@ -33,7 +33,9 @@ return [
         'local' => [
             'driver' => 'local',
             'root' => storage_path('app/private'),
-            'serve' => true,
+            // Private files are streamed through controllers, so the built-in
+            // serving route is off and /storage belongs to the public disk.
+            'serve' => false,
             'throw' => false,
             'report' => false,
         ],
@@ -43,6 +45,9 @@ return [
             'root' => storage_path('app/public'),
             'url' => rtrim(env('APP_URL', 'http://localhost'), '/').'/storage',
             'visibility' => 'public',
+            // Serve /storage/{path} from this disk. Deploys therefore need no
+            // public/storage symlink, which the Wasmer Edge packager rejects.
+            'serve' => true,
             'throw' => false,
             'report' => false,
         ],
@@ -67,14 +72,13 @@ return [
     | Symbolic Links
     |--------------------------------------------------------------------------
     |
-    | Here you may configure the symbolic links that will be created when the
-    | `storage:link` Artisan command is executed. The array keys should be
-    | the locations of the links and the values should be their targets.
+    | The public disk is served by the application itself through the
+    | /storage/{path} route (see the "serve" option above), so no
+    | public/storage symlink is generated. A symlink created on Windows also
+    | makes the Wasmer Edge package fail to build.
     |
     */
 
-    'links' => [
-        public_path('storage') => storage_path('app/public'),
-    ],
+    'links' => [],
 
 ];

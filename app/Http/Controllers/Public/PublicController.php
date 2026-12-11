@@ -124,9 +124,10 @@ class PublicController extends Controller
             ...$content,
             'seo' => $this->seo->buildMeta([
                 'title' => 'Muhammad Ayondi Ramadhan | AYONDEV, Full Stack Developer',
-                'description' => 'Portofolio resmi Muhammad Ayondi Ramadhan (AYONDEV), Full Stack Developer dan UI/UX Enthusiast yang menghubungkan eksekusi teknis IT dengan solusi bisnis berpusat pada pengguna.',
+                'description' => 'Portofolio resmi Muhammad Ayondi Ramadhan (AYONDEV, dikenal juga sebagai Yondev), Full Stack Developer dan UI/UX Enthusiast yang menghubungkan eksekusi teknis IT dengan solusi bisnis berpusat pada pengguna.',
                 'schemas' => [
                     $this->seo->getPersonSchema($profile),
+                    $this->seo->getOrganizationSchema(),
                     $this->seo->getWebsiteSchema(),
                 ],
             ]),
@@ -332,7 +333,7 @@ class PublicController extends Controller
                     'title' => $localizedProject['title'],
                     'description' => $localizedProject['short_description'],
                     'type' => 'article',
-                    'image' => $project->cover_image_path ? url($project->cover_image_path) : url('/icons/icon-512x512.png'),
+                    'image' => $this->seo->shareImageUrl($project->cover_image_path),
                 ],
                 'schemas' => [
                     $this->seo->getProjectSchema($project),
@@ -535,6 +536,7 @@ class PublicController extends Controller
                     'title' => $localizedArticle['title'],
                     'description' => $localizedArticle['excerpt'],
                     'type' => 'article',
+                    'image' => $this->seo->shareImageUrl($article->featured_image_path),
                 ],
                 'schemas' => [
                     $this->seo->getArticleSchema($article),

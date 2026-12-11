@@ -17,12 +17,15 @@ use App\Http\Controllers\Admin\SettingsController;
 use App\Http\Controllers\Admin\UserController;
 use App\Http\Controllers\Auth\AuthController;
 use App\Http\Controllers\Public\PublicController;
+use App\Http\Controllers\Public\RobotsController;
 use App\Http\Controllers\Public\RssFeedController;
 use App\Http\Controllers\Public\SitemapController;
 use Illuminate\Support\Facades\Route;
 
 // SEO & Search Engine Discovery
 Route::get('/sitemap.xml', [SitemapController::class, 'index'])->name('sitemap');
+Route::get('/sitemap_index.xml', [SitemapController::class, 'sitemapIndex'])->name('sitemap.index');
+Route::get('/robots.txt', [RobotsController::class, 'index'])->name('robots');
 Route::get('/feed.xml', [RssFeedController::class, 'index'])->name('feed');
 
 // Public Portfolio Showcase

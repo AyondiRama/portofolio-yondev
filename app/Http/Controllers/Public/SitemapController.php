@@ -116,4 +116,27 @@ class SitemapController extends Controller
             'X-Robots-Tag' => 'noindex, follow', // Do not index the XML file itself as HTML
         ]);
     }
+
+    /**
+     * Sitemap index so SEO tools and Search Console submissions that request
+     * /sitemap_index.xml receive a valid index pointing at the full URL set.
+     */
+    public function sitemapIndex(): Response
+    {
+        $loc = htmlspecialchars(url('/sitemap.xml'), ENT_XML1 | ENT_QUOTES, 'UTF-8');
+        $lastmod = now()->toIso8601String();
+
+        $xml = "<?xml version=\"1.0\" encoding=\"UTF-8\"?>\n"
+            ."<sitemapindex xmlns=\"http://www.sitemaps.org/schemas/sitemap/0.9\">\n"
+            ."    <sitemap>\n"
+            ."        <loc>{$loc}</loc>\n"
+            ."        <lastmod>{$lastmod}</lastmod>\n"
+            ."    </sitemap>\n"
+            .'</sitemapindex>';
+
+        return response($xml, 200, [
+            'Content-Type' => 'application/xml; charset=utf-8',
+            'X-Robots-Tag' => 'noindex, follow',
+        ]);
+    }
 }

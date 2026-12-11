@@ -4,8 +4,12 @@
 # Local preview: wasmer run .
 # Deploy:        wasmer deploy
 
+# The app's Composer dependencies (Symfony 8.x runtime packages) require
+# PHP >= 8.4.1, which the registry's php/php package (8.3.4) does not satisfy.
+# phpix takes the same `-S`/`-t` arguments as `php -S` and routes requests it
+# cannot map to a file through public/index.php, so no router script is passed.
 [dependencies]
-"php/php" = "=8.3.4"
+"phpix/phpix-84-32bit" = "=0.3.1"
 
 [fs]
 "/app/" = "."
@@ -13,16 +17,20 @@
 
 [[command]]
 name = "run"
-module = "php/php:php"
+module = "phpix/phpix-84-32bit:phpix"
 runner = "wasi"
 
 [command.annotations.wasi]
-# Serve public/ with PHP's built-in server. The router script emulates
-# mod_rewrite (same behaviour as `php artisan serve`), so clean URLs such as
-# /projects/{slug} resolve correctly.
+# `-S` with phpix replaces `php -S`: it serves the /app/public document root
+# and hands unknown paths such as /projects/{slug} to index.php.
+cwd = "/app/public"
 main-args = [
     "-t", "/app/public",
-    "-S", "localhost:8080",
-    "/app/vendor/laravel/framework/src/Illuminate/Foundation/resources/server.php",
+    "-S", "0.0.0.0:8080",
 ]
-env = ["PHPRC=/config/"]
+# php reads its ini from PHPRC (php/php runtime) and/or the PHP_INI_SCAN_DIR
+# directory (phpix runtime); both point at the /config mount holding php.ini.
+env = [
+    "PHPRC=/config/",
+    "PHP_INI_SCAN_DIR=/config",
+]

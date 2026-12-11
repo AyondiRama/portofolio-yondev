@@ -119,7 +119,7 @@ export const DEFAULT_CONTENT_EN: SiteContent = {
     },
     footer: {
         description:
-            'Software projects, UI/UX design, and public credential verification by Muhammad Ayondi Ramadhan.',
+            'Software projects, UI/UX design, and public credential verification by Muhammad Ayondi Ramadhan, also known as Ayondi, AYONDEV, or Yondev.',
         link_about: 'About',
         link_projects: 'Projects',
         link_certificates: 'Certificates',

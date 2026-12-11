@@ -1,0 +1,54 @@
+# Files WebC must not bundle into the Wasmer Edge package.
+# Same syntax as .dockerignore. Without this file, `[fs] "/app/" = "."` in
+# wasmer.toml packs the whole working directory (node_modules alone is ~575 MB)
+# and the upload to the registry bucket fails.
+
+# Build-time only: the front-end bundle is already in public/build.
+node_modules
+
+# Version control and editor/agent metadata.
+.git
+.github
+.agents
+.agent
+.claude
+.gemini
+.codex
+.cursor
+.idea
+.nova
+.vscode
+.zed
+.history
+.freebuff
+.cloud-attachments
+
+# Local secrets must never reach the registry.
+.env
+.env.*
+!.env.example
+auth.json
+*.key
+*.pem
+*.p12
+*.pfx
+
+# Documentation, tests and dev tooling that never run in production.
+docs
+tests
+PROJECT_SCOPE.md
+README.md
+AGENTS.md
+CLAUDE.md
+boost.json
+phpunit.xml
+playwright.config.ts
+preview-*.png
+playwright-report
+test-results
+blob-report
+scratch
+
+# app.yaml mounts a volume at /app/storage, so anything packed here is hidden
+# at runtime anyway. Laravel recreates the directories it needs on first write.
+storage

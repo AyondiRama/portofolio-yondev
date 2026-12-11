@@ -22,6 +22,12 @@ it('serves defensive security headers on public HTTP responses', function () {
     // Troika's 3D text workers rehydrate their modules with importScripts(blob:),
     // so script-src must allow blob: or every orbiting label silently disappears.
     expect(str($csp)->after('script-src ')->before(';')->toString())->toContain('blob:');
+
+    // The Google Tag Manager container and GA endpoints must stay allow-listed, or the
+    // tag loader is dropped by CSP and every page silently loses analytics coverage.
+    expect($csp)->toContain('https://www.googletagmanager.com');
+    expect(str($csp)->after('connect-src ')->before(';')->toString())
+        ->toContain('https://www.google-analytics.com');
 });
 
 it('keeps authenticated responses out of shared and browser caches', function () {
